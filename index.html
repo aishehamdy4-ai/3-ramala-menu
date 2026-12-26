@@ -327,7 +327,7 @@
         <footer class="lux-card rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
           <div class="absolute -top-10 -left-10 w-28 h-28 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
           <div class="absolute -bottom-10 -right-10 w-28 h-28 rounded-full bg-espresso/5 blur-2xl pointer-events-none"></div>
-          <p class="font-amiri text-xl text-espresso mb-1.5 leading-snug relative z-10">لو مشروبك المفضل مش في المنيو، اطلبه من الباريستا وسيب الباقي ع الرماله</p>
+          <p class="font-amiri text-xl text-espresso mb-1.5 leading-snug relative z-10">لو مشروبك المفضل مش في المنيو اطلبو وسيب الباقي علينا</p>
           <p class="text-xs text-muted mb-4 relative z-10">المشروبات الخاصة يُحدد سعرها حسب المكونات • جميع الأسعار بالجنيه المصري (ج.م)</p>
           <button type="button" onclick="openAddonsGuideModal()" class="relative z-10 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-studio text-espresso font-bold text-xs border border-gold/30 hover:bg-espresso hover:text-cream transition-all active:scale-95">
             <svg viewBox="0 0 24 24" class="w-4 h-4 text-goldDark" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -553,7 +553,7 @@
       { id: 'cocktails',  name: 'كوكتيلات',             short: 'كوكتيلات' },
       { id: 'milkshakes', name: 'ميلك شيك & هيلثي',     short: 'ميلك شيك & هيلثي' },
       { id: 'soda',       name: 'صودا & موهيتو',        short: 'صودا & موهيتو' },
-      { id: 'icecream',   name: 'آيس كريم & فروت سلاط', short: 'آيس كريم & فروت سلاط' },
+      { id: 'icecream',   name: 'آيس كريم & فروت سلاد', short: 'آيس كريم & فروت سلاد' },
       { id: 'desserts',   name: 'ديزرت ووافل',          short: 'ديزرت ووافل' },
     ];
 
@@ -627,11 +627,11 @@
     };
 
     // ============================================================
-    // COMPLETE MENU DATASET (ALL 118 ITEMS — ZERO OMISSIONS)
+    // COMPLETE MENU DATASET (UPDATED WITH NEW ITEMS & PRICES)
     // Optional `photo: null` ready for dropping real café photos later
     // ============================================================
     const MENU_ITEMS = [
-      // 1. مشروبات ساخنة (10)
+      // 1. مشروبات ساخنة (11)
       { id: 1, category: 'hot', name: 'شاي', price: 15, desc: 'شاي أحمر فاخر يقدم ساخناً سادة أو بالنعناع الطازج', addonGroup: 'hot_herb', photo: null },
       { id: 2, category: 'hot', name: 'ينسون', price: 20, desc: 'زهور الينسون الطبيعي الدافئ بنكهة هادئة ومريحة', addonGroup: 'hot_herb', photo: null },
       { id: 3, category: 'hot', name: 'كركديه', price: 20, desc: 'أوراق الكركديه الأسواني الفاخر يقدم ساخناً', addonGroup: 'hot_herb', photo: null },
@@ -641,6 +641,7 @@
       { id: 7, category: 'hot', name: 'هوت سيدر (عادي)', price: 30, desc: 'عصير تفاح ساخن متبّل بالقرفة والقرنفل', addonGroup: 'hot_herb', photo: null },
       { id: 8, category: 'hot', name: 'شاي بلبن', price: 30, desc: 'شاي أحمر غني ممزوج بالحليب الساخن الطازج', addonGroup: 'hot_creamy', photo: null },
       { id: 9, category: 'hot', name: 'قرفة بلبن', price: 35, desc: 'قرفة سيلانية دافئة ممزوجة بالحليب الكريمي', addonGroup: 'hot_creamy', photo: null },
+      { id: 119, category: 'hot', name: 'شاي كرك', price: 35, desc: 'شاي أحمر غني بالحليب والتوابل الدافئة والهيل', addonGroup: 'hot_creamy', photo: null },
       { id: 10, category: 'hot', name: 'هوت سيدر (سبيشيال)', price: 45, badge: '★ سبيشيال', desc: 'هوت سيدر على طريقة ع الرماله بشرائح التفاح والقرفة والعسل', featured: true, addonGroup: 'hot_creamy', photo: null },
 
       // 2. القهوة والإسبريسو (18)
@@ -650,7 +651,7 @@
       { id: 14, category: 'coffee', name: 'قهوة فرنساوي', price: 35, desc: 'قهوة ناعمة ممزوجة بالحليب الساخن بقوام كريمي', addonGroup: 'coffee', photo: null },
       { id: 15, category: 'coffee', name: 'قهوة بندق', price: 40, desc: 'قهوة تركي محمصة بنكهة البندق المحمص الغني', addonGroup: 'coffee', photo: null },
       { id: 16, category: 'coffee', name: 'ميكاتو', price: 40, desc: 'شوت إسبريسو مركز تعلوه لمسة من فوم الحليب المخملي', addonGroup: 'coffee', photo: null },
-      { id: 17, category: 'coffee', name: 'نسكافيه', price: 40, desc: 'نسكافيه مخفوق بكريمة ناعمة وحليب ساخن', addonGroup: 'coffee', photo: null },
+      { id: 17, category: 'coffee', name: 'نسكافيه', price: 45, desc: 'نسكافيه مخفوق بكريمة ناعمة وحليب ساخن', addonGroup: 'coffee', photo: null },
       { id: 18, category: 'coffee', name: 'قهوة نوتيلا', price: 45, desc: 'مزيج القهوة التركية مع شوكولاتة النوتيلا البندقية', addonGroup: 'coffee', photo: null },
       { id: 19, category: 'coffee', name: 'فلات وايت', price: 45, desc: 'دبل شوت إسبريسو مع طبقة رقيقة حريرية من الحليب', addonGroup: 'coffee', photo: null },
       { id: 20, category: 'coffee', name: 'كورتادو', price: 45, desc: 'توازن متساوٍ بين الإسبريسو القوي والحليب الدافئ', addonGroup: 'coffee', photo: null },
@@ -660,7 +661,7 @@
       { id: 24, category: 'coffee', name: 'لاتيه', price: 50, desc: 'إسبريسو ناعم مع حليب مبخر وفوم كريمي خفيف', addonGroup: 'coffee', photo: null },
       { id: 25, category: 'coffee', name: 'كابتشينو نكهات', price: 50, desc: 'اختيارك من: بندق — كاراميل — فانيليا', flavors: ['بندق', 'كاراميل', 'فانيليا'], addonGroup: 'coffee', photo: null },
       { id: 26, category: 'coffee', name: 'إسبريسو نوتيلا', price: 50, desc: 'إسبريسو إيطالي مركز ممزوج بصوص النوتيلا الغني', addonGroup: 'coffee', photo: null },
-      { id: 27, category: 'coffee', name: 'إسبريسو بستاشيو', price: 50, desc: 'إسبريسو مركز مع كريمة الفستق الحلبي الفاخرة', addonGroup: 'coffee', photo: null },
+      { id: 27, category: 'coffee', name: 'إسبريسو بستاشيو', price: 60, desc: 'إسبريسو مركز مع كريمة الفستق الحلبي الفاخرة', addonGroup: 'coffee', photo: null },
       { id: 28, category: 'coffee', name: 'موكا', price: 55, desc: 'إسبريسو مع شوكولاتة داكنة وحليب مبخر وفوم ناعم', addonGroup: 'coffee', photo: null },
 
       // 3. الآيس كوفي (4)
@@ -711,7 +712,7 @@
       { id: 67, category: 'cocktails', name: 'أفوكادو ميكس ع الرماله', price: 120, badge: '★ خلطة مميزة', desc: 'أفوكادو — مانجا — أناناس — مكسرات — عسل', featured: true, addonGroup: 'juice_creamy', photo: null },
       { id: 68, category: 'cocktails', name: 'كريزي كوكتيل ع الرماله', price: 120, badge: '★ التحدي', desc: 'ميكس فواكه فريش ومزيج من أنواع العصائر الاستوائية — لو قد التحدي اطلبه', featured: true, addonGroup: 'juice_nomilk', photo: null },
 
-      // 7. ميلك شيك & هيلثي (17)
+      // 7. ميلك شيك & هيلثي (18)
       { id: 69, category: 'milkshakes', name: 'زبادي عسل', price: 50, desc: 'زبادي طازج مخفوق مع عسل النحل الطبيعي النقي', addonGroup: 'juice_creamy', photo: null },
       { id: 70, category: 'milkshakes', name: 'زبادي مانجا وفراولة', price: 65, desc: 'زبادي صحي كريمي مع طبقات المانجا والفراولة', addonGroup: 'juice_creamy', photo: null },
       { id: 71, category: 'milkshakes', name: 'ميلك شوكلت', price: 80, desc: 'ميلك شيك شوكولاتة غني بالآيس كريم والكريمة', addonGroup: 'dessert', photo: null },
@@ -722,12 +723,13 @@
       { id: 76, category: 'milkshakes', name: 'ميلك كاراميل', price: 80, desc: 'ميلك شيك بصوص الكاراميل الذهبي والآيس كريم', addonGroup: 'dessert', photo: null },
       { id: 77, category: 'milkshakes', name: 'ميلك كوفي', price: 80, desc: 'ميلك شيك القهوة الباردة لعشاق الكافيين والكريمة', addonGroup: 'dessert', photo: null },
       { id: 78, category: 'milkshakes', name: 'ميلك إسبريسو', price: 80, desc: 'شوت إسبريسو مركز مخفوق مع آيس كريم الفانيليا', addonGroup: 'dessert', photo: null },
-      { id: 79, category: 'milkshakes', name: 'ميلك نوتيلا', price: 90, desc: 'ميلك شيك غني بشوكولاتة النوتيلا البندقية والكريمة', addonGroup: 'dessert', photo: null },
+      { id: 79, category: 'milkshakes', name: 'ميلك نوتيلا', price: 100, desc: 'ميلك شيك غني بشوكولاتة النوتيلا البندقية والكريمة', addonGroup: 'dessert', photo: null },
       { id: 80, category: 'milkshakes', name: 'ميلك تشيز كيك', price: 90, desc: 'نكهة التشيز كيك الكريمية مع رشة بسكويت مقرمش', addonGroup: 'dessert', photo: null },
       { id: 81, category: 'milkshakes', name: 'ميلك مولتن كيك', price: 90, desc: 'ميلك شيك الشوكولاتة السائلة وقطع المولتن كيك', addonGroup: 'dessert', photo: null },
       { id: 82, category: 'milkshakes', name: 'ميلك أوريو', price: 90, desc: 'بسكويت أوريو مقرمش مخفوق مع آيس كريم الفانيليا', addonGroup: 'dessert', photo: null },
       { id: 83, category: 'milkshakes', name: 'ميلك بوريو', price: 100, desc: 'ميلك شيك بسكويت بوريو الكلاسيكي الغني بالشوكولاتة', addonGroup: 'dessert', photo: null },
       { id: 84, category: 'milkshakes', name: 'ميلك أناناس', price: 100, desc: 'ميلك شيك أناناس استوائي كريمي ومنعش', addonGroup: 'dessert', photo: null },
+      { id: 120, category: 'milkshakes', name: 'ميلك لوتس', price: 100, desc: 'ميلك شيك كريمي غني ببسكويت وزبدة اللوتس', addonGroup: 'dessert', photo: null },
       { id: 85, category: 'milkshakes', name: 'كريزي شوكلت', price: 130, badge: '★ سبيشيال', desc: 'تجربة الشوكولاتة القصوى مع الكيك والصوصات والكريمة المخفوقة', featured: true, addonGroup: 'dessert', photo: null },
 
       // 8. صودا & موهيتو (15)
@@ -738,35 +740,37 @@
       { id: 90, category: 'soda', name: 'بريل', price: 45, desc: 'مشروب الشعير الطبيعي بريل مثلج', addonGroup: 'none', photo: null },
       { id: 91, category: 'soda', name: 'فيروز', price: 45, desc: 'مشروب الشعير بنكهة الفواكه المنعشة مثلج', addonGroup: 'none', photo: null },
       { id: 92, category: 'soda', name: 'فيوري', price: 45, desc: 'مشروب فيوري المنعش مثلج', addonGroup: 'none', photo: null },
-      { id: 93, category: 'soda', name: 'موهيتو كلاسيك', price: 45, desc: 'صودا مثلجة مع شرائح الليمون الأخضر وأوراق النعناع', addonGroup: 'none', photo: null },
-      { id: 94, category: 'soda', name: 'موهيتو فراولة', price: 50, desc: 'موهيتو الليمون والنعناع مع بيوريه الفراولة الطازجة', addonGroup: 'none', photo: null },
-      { id: 95, category: 'soda', name: 'موهيتو أناناس', price: 50, desc: 'موهيتو منعش بنكهة الأناناس الاستوائي والنعناع', addonGroup: 'none', photo: null },
+      { id: 93, category: 'soda', name: 'موهيتو كلاسيك', price: 50, desc: 'صودا مثلجة مع شرائح الليمون الأخضر وأوراق النعناع', addonGroup: 'none', photo: null },
+      { id: 94, category: 'soda', name: 'موهيتو فراولة', price: 55, desc: 'موهيتو الليمون والنعناع مع بيوريه الفراولة الطازجة', addonGroup: 'none', photo: null },
+      { id: 95, category: 'soda', name: 'موهيتو أناناس', price: 55, desc: 'موهيتو منعش بنكهة الأناناس الاستوائي والنعناع', addonGroup: 'none', photo: null },
       { id: 96, category: 'soda', name: 'موهيتو توت', price: 55, desc: 'موهيتو مثلج بنكهة التوت الغنية والليمون الطازج', addonGroup: 'none', photo: null },
       { id: 97, category: 'soda', name: 'موهيتو خوخ', price: 55, desc: 'موهيتو الخوخ المنعش مع النعناع والثلج المجروش', addonGroup: 'none', photo: null },
       { id: 98, category: 'soda', name: 'موهيتو كريز', price: 55, desc: 'موهيتو الكريز الأحمر مع الليمون والصودا المثلجة', addonGroup: 'none', photo: null },
       { id: 99, category: 'soda', name: 'موهيتو باشن', price: 60, desc: 'موهيتو الباشن فروت الاستوائي والنعناع الطازج', addonGroup: 'none', photo: null },
       { id: 100, category: 'soda', name: 'ريد بول', price: 90, desc: 'مشروب الطاقة ريد بول مثلج', addonGroup: 'none', photo: null },
 
-      // 9. آيس كريم & فروت سلاط (8)
+      // 9. آيس كريم & فروت سلاد (8)
       { id: 101, category: 'icecream', name: 'آيس كريم 2 بولة', price: 50, desc: 'بولتان من الآيس كريم الفاخر بنكهاتك المفضلة', addonGroup: 'dessert', photo: null },
       { id: 102, category: 'icecream', name: 'آيس كريم شوكولاتة', price: 50, desc: 'آيس كريم شوكولاتة بلجيكية غنية مع صوص الشوكولاتة', addonGroup: 'dessert', photo: null },
-      { id: 103, category: 'icecream', name: 'بوريو مادنس', price: 70, desc: 'آيس كريم غني مع قطع بسكويت البوريو وصوص الشوكولاتة', addonGroup: 'dessert', photo: null },
+      { id: 103, category: 'icecream', name: 'بوريو مادنيس', price: 70, desc: 'آيس كريم غني مع قطع بسكويت البوريو وصوص الشوكولاتة', addonGroup: 'dessert', photo: null },
       { id: 104, category: 'icecream', name: 'آيس كريم 3 بولة', price: 75, desc: 'ثلاث بولات غنية من الآيس كريم بنكهات متنوعة', addonGroup: 'dessert', photo: null },
-      { id: 105, category: 'icecream', name: 'أوريو مادنس', price: 75, desc: 'آيس كريم كريمي مغطى بقطع الأوريو وصوص الشوكولاتة الداكنة', addonGroup: 'dessert', photo: null },
-      { id: 106, category: 'icecream', name: 'فروت سلاط', price: 80, desc: 'تشكيلة طازجة من فواكه الموسم المقطعة مع العصير الطبيعي', addonGroup: 'dessert', photo: null },
+      { id: 105, category: 'icecream', name: 'أوريو مادنيس', price: 75, desc: 'آيس كريم كريمي مغطى بقطع الأوريو وصوص الشوكولاتة الداكنة', addonGroup: 'dessert', photo: null },
+      { id: 106, category: 'icecream', name: 'فروت سلاد', price: 80, desc: 'تشكيلة طازجة من فواكه الموسم المقطعة مع العصير الطبيعي', addonGroup: 'dessert', photo: null },
       { id: 107, category: 'icecream', name: 'آيس كريم فروت', price: 85, desc: 'بولات آيس كريم غنية مع قطع الفواكه الطازجة', addonGroup: 'dessert', photo: null },
-      { id: 108, category: 'icecream', name: 'فروت سلاط آيس كريم', price: 95, desc: 'سلطة فواكه طازجة متوجة ببولات الآيس كريم', addonGroup: 'dessert', photo: null },
+      { id: 108, category: 'icecream', name: 'فروت سلاد آيس كريم', price: 95, desc: 'سلطة فواكه طازجة متوجة ببولات الآيس كريم', addonGroup: 'dessert', photo: null },
 
-      // 10. ديزرت ووافل (10 — complete including items 117 & 118!)
-      { id: 109, category: 'desserts', name: 'كب وافل', price: 65, desc: 'قطع وافل ذهبية مقرمشة في كب مع صوص الشوكولاتة', addonGroup: 'dessert', photo: null },
+      // 10. ديزرت ووافل (12)
+      { id: 109, category: 'desserts', name: 'كب وافل', price: 70, desc: 'قطع وافل ذهبية مقرمشة في كب مع صوص الشوكولاتة', addonGroup: 'dessert', photo: null },
       { id: 110, category: 'desserts', name: 'وافل دارك', price: 70, desc: 'وافل بلجيكي مقرمش مغطى بصوص الشوكولاتة الداكنة', addonGroup: 'dessert', photo: null },
       { id: 111, category: 'desserts', name: 'طاجن نوتيلا دارك', price: 80, desc: 'طاجن كيك ساخن غني بشوكولاتة النوتيلا الدارك الذائبة', addonGroup: 'dessert', photo: null },
       { id: 112, category: 'desserts', name: 'وافل وايت', price: 80, desc: 'وافل طازج مغطى بصوص الشوكولاتة البيضاء الكريمية', addonGroup: 'dessert', photo: null },
-      { id: 113, category: 'desserts', name: 'وافل بستاشيو', price: 80, desc: 'وافل مقرمش بصوص الفستق الحلبي ورشة فستق مجروش', addonGroup: 'dessert', photo: null },
+      { id: 113, category: 'desserts', name: 'وافل بستاشيو', price: 120, desc: 'وافل مقرمش بصوص الفستق الحلبي ورشة فستق مجروش', addonGroup: 'dessert', photo: null },
       { id: 114, category: 'desserts', name: 'طاجن نوتيلا وايت', price: 80, desc: 'طاجن حلوى ساخن مغطى بالنوتيلا والشوكولاتة البيضاء', addonGroup: 'dessert', photo: null },
       { id: 115, category: 'desserts', name: 'ديسباسيتو', price: 90, desc: 'كيك الشوكولاتة البرازيلي الغني بطبقات الموس والصوص', addonGroup: 'dessert', photo: null },
       { id: 116, category: 'desserts', name: 'طاجن فادج', price: 90, desc: 'طاجن فادج الشوكولاتة الساخن بقوام كثيف يذوب في الفم', addonGroup: 'dessert', photo: null },
       { id: 117, category: 'desserts', name: 'فتة وافل', price: 90, desc: 'قطع الوافل المقرمشة مع صوصات الشوكولاتة والكريمة والمكسرات', addonGroup: 'dessert', photo: null },
+      { id: 121, category: 'desserts', name: 'تشيز كيك (فلافر من اختيارك)', price: 90, desc: 'قطعة تشيز كيك كريمية غنية باختيارك من الصوصات والنكهات', addonGroup: 'dessert', photo: null },
+      { id: 122, category: 'desserts', name: 'شوكلت فادج', price: 95, desc: 'كيك شوكولاتة فادج غني بطبقة صوص الشوكولاتة الكثيفة', addonGroup: 'dessert', photo: null },
       { id: 118, category: 'desserts', name: 'وافل ع الرماله', price: 110, badge: '★ خلطة مميزة', desc: 'دبل وافل + فواكه طازجة + آيس كريم', featured: true, addonGroup: 'dessert', photo: null },
     ];
 
@@ -822,8 +826,9 @@
           insideGarnish = `<rect x="52" y="25" width="4.2" height="22" rx="2" transform="rotate(18 52 25)" fill="#6C3016"/>`;
         } else if (n.includes('جنزبيل')) {
           liqTop = '#E4BE58'; liqBot = '#B38022';
-        } else if (n.includes('شاي بلبن')) {
-          liqTop = '#D4A176'; liqBot = '#9E673D';
+        } else if (n.includes('شاي بلبن') || n.includes('شاي كرك')) {
+          liqTop = n.includes('كرك') ? '#CFA06A' : '#D4A176';
+          liqBot = n.includes('كرك') ? '#9B6432' : '#9E673D';
         } else if (n.includes('سيدر')) {
           liqTop = '#DE8B31'; liqBot = '#964413';
           insideGarnish = `
@@ -846,7 +851,6 @@
 
       // 2. COFFEE & ESPRESSO (Distinct silhouettes & toppings!)
       if (c === 'coffee') {
-        // Cortado: small Gibraltar faceted glass
         if (n.includes('كورتادو')) {
           return `${start}
             <path d="M34 38 L38 71 Q48 74 58 71 L62 38 Z" fill="#FFFFFF" fill-opacity="0.6" stroke="#CFC0B0" stroke-width="1.2"/>
@@ -857,7 +861,6 @@
             <line x1="53" y1="53" x2="53" y2="70" stroke="#FFFFFF" stroke-width="1.4" opacity="0.25"/>
           ${end}`;
         }
-        // Macchiato: clear cup with dark shot + crisp foam cap
         if (n.includes('ميكاتو')) {
           return `${start}
             <path d="M62 49 C70 49, 70 61, 60 62" fill="none" stroke="#E0D2C4" stroke-width="3" stroke-linecap="round"/>
@@ -866,7 +869,6 @@
             <ellipse cx="48" cy="42" rx="9" ry="2.8" fill="#FFF9F0"/>
           ${end}`;
         }
-        // Black Nescafe: sleek dark mug
         if (n.includes('بلاك')) {
           return `${start}
             <g class="steam-wisp" stroke="#8C6E58" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M43 27 C41 23, 45 19, 43 15"/></g>
@@ -876,7 +878,6 @@
             <ellipse cx="48" cy="37" rx="13" ry="2.4" fill="#3A2116" opacity="0.8"/>
           ${end}`;
         }
-        // Espresso Gelato: dark shot + vanilla scoop floating on top
         if (n.includes('جيلاتو')) {
           return `${start}
             <ellipse cx="48" cy="73" rx="23" ry="4.5" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
@@ -885,7 +886,6 @@
             <path d="M39 42 Q48 48 57 42" stroke="#6E3D23" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           ${end}`;
         }
-        // Turkish, Hazelnut, Pistachio, Nutella, Latte, Flat White, Mocha, Flavors, Ramalh Mix
         let cupColor = '#FFFFFF', rim = '#D9CABB', liq = '#402215', foam = '#C79B72', art = '';
         let saucerExtra = '';
         if (n.includes('تركي') || n.includes('بندق')) {
@@ -985,7 +985,7 @@
         ${end}`;
       }
 
-      // 5 & 6. JUICES & COCKTAILS (Flavor-accurate textures, seeds, honey & nuts!)
+      // 5 & 6. JUICES & COCKTAILS
       if (c === 'juices' || c === 'cocktails') {
         let c1 = '#F4A236', c2 = '#D67B18', c3 = null, rimGarnish = '', insideDetail = '';
         if (n.includes('ليمون نعناع')) {
@@ -1050,7 +1050,6 @@
           if (n.includes('مانجا')) { c1 = '#F7B538'; c2 = '#658F3B'; }
         }
 
-        // Layered signature cocktails
         if (n.includes('فلوريدا')) {
           c1 = '#F4A236'; c2 = '#EFD8CB'; c3 = '#D9415D';
           if (n.includes('آيس')) {
@@ -1111,6 +1110,10 @@
         } else if (n.includes('فانيليا') || n.includes('تشيز')) {
           shake = '#F7EAD2'; drizzle = '#D49A2A';
           if (n.includes('تشيز')) crumbs = `<circle cx="41" cy="64" r="1.5" fill="#B5834B"/><circle cx="52" cy="60" r="1.6" fill="#B5834B"/><circle cx="46" cy="54" r="1.2" fill="#B5834B"/>`;
+        } else if (n.includes('لوتس')) {
+          shake = '#D9A673'; drizzle = '#9B5F28';
+          crumbs = `<circle cx="42" cy="50" r="1.5" fill="#A8692D"/><circle cx="54" cy="60" r="1.6" fill="#8C521E"/>`;
+          topExtra = `<rect x="49" y="18" width="11" height="8" rx="1.5" transform="rotate(14 49 18)" fill="#B87635" stroke="#8A4F1C" stroke-width="0.7"/>`;
         } else if (n.includes('مانجا')) {
           shake = '#F5B84B'; drizzle = '#D97B1E';
         } else if (n.includes('فراولة')) {
@@ -1156,7 +1159,6 @@
         }
         if (n.includes('ريد بول')) {
           return `${start}
-            <!-- Slim quartered silver & navy energy can -->
             <rect x="36" y="18" width="24" height="57" rx="4" fill="#1D3F8C"/>
             <path d="M36 18 L60 18 L60 44 L36 60 Z" fill="#DCE2EC" opacity="0.94"/>
             <path d="M36 52 L60 36 L60 75 Q48 77 36 75 Z" fill="#1A3A87"/>
@@ -1185,19 +1187,16 @@
             </defs>
             <rect x="52" y="13" width="3" height="24" rx="1.5" transform="rotate(10 52 13)" fill="#2D8C7F"/>
             <path d="M31 28 L35 74 Q48 77 61 74 L65 28 Z" fill="url(#mj_${uid})" stroke="#B8CFC4" stroke-width="1.2"/>
-            <!-- Crisp ice cubes & tiny fizzy bubbles -->
             <rect x="38" y="49" width="9" height="9" rx="2" transform="rotate(-12 38 49)" fill="#FFFFFF" fill-opacity="0.45"/>
             <rect x="49" y="57" width="8" height="8" rx="2" transform="rotate(14 49 57)" fill="#FFFFFF" fill-opacity="0.4"/>
             <circle cx="43" cy="65" r="1.4" fill="#FFFFFF" opacity="0.85"/>
             <circle cx="52" cy="46" r="1.2" fill="#FFFFFF" opacity="0.8"/>
             <circle cx="47" cy="54" r="1.1" fill="#FFFFFF" opacity="0.75"/>
-            <!-- Fresh lime wheel & mint leaf -->
             <path d="M38 39 Q46 30 54 38 Q46 43 38 39 Z" fill="#3C8D40"/>
             <circle cx="54" cy="39" r="5.5" fill="#C9E265" stroke="#7EA328" stroke-width="1.1"/>
             <path d="M31 28 L35 74 Q48 77 61 74 L65 28 Z" fill="url(#gl_${uid})"/>
           ${end}`;
         }
-        // Standard sleek aluminum cans
         let canColor = '#2856A3', band = '#FFFFFF', accent = '#D92A38';
         if (n.includes('ستينج')) { canColor = '#C92A35'; band = '#F5C438'; accent = '#FFD85C'; }
         else if (n.includes('تويست')) { canColor = '#2E9153'; band = '#F4D13D'; accent = '#FFE875'; }
@@ -1232,12 +1231,31 @@
         ${end}`;
       }
 
-      // 10. DESSERTS & WAFFLES (Clear crisp golden waffles, cup waffle, fatteh & tagines!)
+      // 10. DESSERTS & WAFFLES
+      if (n.includes('تشيز كيك')) {
+        return `${start}
+          <ellipse cx="48" cy="70" rx="28" ry="6" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
+          <polygon points="27,59 69,59 69,65 27,65" fill="#C99658"/>
+          <polygon points="27,37 69,48 69,59 27,59" fill="#FAF0DC" stroke="#E0CEB5" stroke-width="0.8"/>
+          <path d="M27,37 Q46,40 69,48 L69,44 Q48,34 27,34 Z" fill="#D9415D"/>
+          <circle cx="38" cy="34" r="3.2" fill="#B51E37"/>
+        ${end}`;
+      }
+
+      if (n.includes('شوكلت فادج')) {
+        return `${start}
+          <ellipse cx="48" cy="70" rx="28" ry="6" fill="#FFFFFF" stroke="#D8C8B8" stroke-width="1"/>
+          <path d="M27 36 L68 46 L68 64 L27 64 Z" fill="#3B1D10"/>
+          <path d="M27 48 L68 55 L68 58 L27 51 Z" fill="#633520"/>
+          <path d="M27 36 L68 46 L66 49 Q52 44 27 40 Z" fill="#220F07"/>
+          <circle cx="38" cy="35" r="2.2" fill="#C59B5F"/>
+        ${end}`;
+      }
+
       if (n.includes('طاجن') || n.includes('ديسباسيتو')) {
         const sauce = n.includes('وايت') ? '#F5E9D4' : '#331A10';
         const rimColor = n.includes('فادج') ? '#26120A' : '#4A2B1D';
         return `${start}
-          <!-- Ceramic ramekin body -->
           <rect x="23" y="43" width="50" height="29" rx="9" fill="${rimColor}"/>
           <rect x="23" y="43" width="50" height="6" rx="3" fill="#633D2A" opacity="0.45"/>
           <ellipse cx="48" cy="43" rx="25" ry="7.5" fill="${sauce}"/>
@@ -1252,7 +1270,6 @@
 
       if (n.includes('كب وافل')) {
         return `${start}
-          <!-- Golden Waffle Wedges sticking out of a café cup -->
           <rect x="33" y="21" width="16" height="24" rx="3" transform="rotate(-12 33 21)" fill="#E09F46" stroke="#A66A22" stroke-width="1"/>
           <rect x="47" y="22" width="16" height="24" rx="3" transform="rotate(14 47 22)" fill="#D48E35" stroke="#995D1A" stroke-width="1"/>
           <path d="M32 34 L38 72 Q48 75 58 72 L64 34 Z" fill="#2C1A12"/>
@@ -1263,7 +1280,6 @@
 
       if (n.includes('فتة وافل')) {
         return `${start}
-          <!-- Bowl of Waffle Cubes + Dual Chocolate Swirl -->
           <rect x="30" y="39" width="11" height="11" rx="2.5" transform="rotate(-12 30 39)" fill="#E0A045" stroke="#A36620" stroke-width="0.9"/>
           <rect x="44" y="34" width="12" height="12" rx="2.5" transform="rotate(10 44 34)" fill="#D49037" stroke="#995C1A" stroke-width="0.9"/>
           <rect x="54" y="40" width="11" height="11" rx="2.5" transform="rotate(18 54 40)" fill="#E3A84F" stroke="#A36620" stroke-width="0.9"/>
@@ -1274,7 +1290,6 @@
         ${end}`;
       }
 
-      // Crisp Golden Belgian Waffle (Dark, White, Pistachio, Double Ramalh Special!)
       let wSauce = '#381B0F';
       let wTopping = '';
       if (n.includes('وايت')) {
@@ -1286,7 +1301,6 @@
       } else if (n.includes('رماله')) {
         wSauce = '#381B0F';
         wTopping = `
-          <!-- Ice cream scoop + strawberry + kiwi slice on double waffle -->
           <circle cx="48" cy="30" r="9.5" fill="#FBF1E1" stroke="#DFCCB4" stroke-width="0.9"/>
           <circle cx="34" cy="36" r="5" fill="#D93650"/>
           <circle cx="62" cy="36" r="5" fill="#8AB84A" stroke="#5D4025" stroke-width="0.8"/>
@@ -1296,9 +1310,7 @@
       const isDouble = n.includes('رماله');
       return `${start}
         ${isDouble ? `<rect x="24" y="45" width="48" height="27" rx="7" fill="#BC7B2C" stroke="#8C5417" stroke-width="1.1"/>` : ''}
-        <!-- Golden Baked Belgian Waffle -->
         <rect x="24" y="34" width="48" height="${isDouble ? '31' : '37'}" rx="8" fill="#E3A249" stroke="#A66920" stroke-width="1.3"/>
-        <!-- Recessed Waffle Pockets -->
         <g fill="#B37024">
           <rect x="31" y="40" width="9" height="8" rx="2"/>
           <rect x="43.5" y="40" width="9" height="8" rx="2"/>
@@ -1307,7 +1319,6 @@
           <rect x="43.5" y="51.5" width="9" height="8" rx="2"/>
           <rect x="56" y="51.5" width="9" height="8" rx="2"/>
         </g>
-        <!-- Crisp glossy diagonal sauce ribbons -->
         <path d="M27 42 Q38 35 48 46 T69 41" stroke="${wSauce}" stroke-width="4" fill="none" stroke-linecap="round"/>
         <path d="M29 54 Q43 61 57 52 T67 56" stroke="${wSauce}" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.9"/>
         ${wTopping}
