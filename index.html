@@ -627,7 +627,7 @@
     };
 
     // ============================================================
-    // COMPLETE MENU DATASET (UPDATED WITH NEW ITEMS & PRICES)
+    // COMPLETE MENU DATASET (123 ITEMS)
     // Optional `photo: null` ready for dropping real café photos later
     // ============================================================
     const MENU_ITEMS = [
@@ -759,7 +759,7 @@
       { id: 107, category: 'icecream', name: 'آيس كريم فروت', price: 85, desc: 'بولات آيس كريم غنية مع قطع الفواكه الطازجة', addonGroup: 'dessert', photo: null },
       { id: 108, category: 'icecream', name: 'فروت سلاد آيس كريم', price: 95, desc: 'سلطة فواكه طازجة متوجة ببولات الآيس كريم', addonGroup: 'dessert', photo: null },
 
-      // 10. ديزرت ووافل (12)
+      // 10. ديزرت ووافل (13)
       { id: 109, category: 'desserts', name: 'كب وافل', price: 70, desc: 'قطع وافل ذهبية مقرمشة في كب مع صوص الشوكولاتة', addonGroup: 'dessert', photo: null },
       { id: 110, category: 'desserts', name: 'وافل دارك', price: 70, desc: 'وافل بلجيكي مقرمش مغطى بصوص الشوكولاتة الداكنة', addonGroup: 'dessert', photo: null },
       { id: 111, category: 'desserts', name: 'طاجن نوتيلا دارك', price: 80, desc: 'طاجن كيك ساخن غني بشوكولاتة النوتيلا الدارك الذائبة', addonGroup: 'dessert', photo: null },
@@ -771,6 +771,7 @@
       { id: 117, category: 'desserts', name: 'فتة وافل', price: 90, desc: 'قطع الوافل المقرمشة مع صوصات الشوكولاتة والكريمة والمكسرات', addonGroup: 'dessert', photo: null },
       { id: 121, category: 'desserts', name: 'تشيز كيك (فلافر من اختيارك)', price: 90, desc: 'قطعة تشيز كيك كريمية غنية باختيارك من الصوصات والنكهات', addonGroup: 'dessert', photo: null },
       { id: 122, category: 'desserts', name: 'شوكلت فادج', price: 95, desc: 'كيك شوكولاتة فادج غني بطبقة صوص الشوكولاتة الكثيفة', addonGroup: 'dessert', photo: null },
+      { id: 123, category: 'desserts', name: 'وافل اون فاير شوكلت', price: 140, badge: '★ التحدي', desc: '(وايت - دارك - سر الرماله 😁) — <لو قد التحدي اطلبو>', addonGroup: 'dessert', photo: null },
       { id: 118, category: 'desserts', name: 'وافل ع الرماله', price: 110, badge: '★ خلطة مميزة', desc: 'دبل وافل + فواكه طازجة + آيس كريم', featured: true, addonGroup: 'dessert', photo: null },
     ];
 
@@ -849,7 +850,7 @@
         ${end}`;
       }
 
-      // 2. COFFEE & ESPRESSO (Distinct silhouettes & toppings!)
+      // 2. COFFEE & ESPRESSO
       if (c === 'coffee') {
         if (n.includes('كورتادو')) {
           return `${start}
@@ -1298,6 +1299,13 @@
       } else if (n.includes('بستاشيو')) {
         wSauce = '#8EB54E';
         wTopping = `<circle cx="38" cy="40" r="2" fill="#5A7A28"/><circle cx="52" cy="38" r="1.8" fill="#6F9438"/><circle cx="59" cy="45" r="2" fill="#4D6E1F"/>`;
+      } else if (n.includes('فاير')) {
+        wSauce = '#381B0F';
+        wTopping = `
+          <path d="M30 50 Q42 40 52 51 T67 47" stroke="#FAF0DC" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M48 16 C53 23, 56 26, 54 32 C52 36, 44 36, 42 32 C40 26, 44 23, 48 16 Z" fill="#E85A2A"/>
+          <path d="M48 22 C50.5 26, 51.5 28, 50.5 31.5 C49.5 33.5, 46.5 33.5, 45.5 31.5 C44.5 28, 46 26, 48 22 Z" fill="#F8C146"/>
+        `;
       } else if (n.includes('رماله')) {
         wSauce = '#381B0F';
         wTopping = `
@@ -1307,7 +1315,7 @@
           <path d="M39 27 Q48 34 57 27" stroke="#3B1D10" stroke-width="2" fill="none"/>
         `;
       }
-      const isDouble = n.includes('رماله');
+      const isDouble = n.includes('رماله') || n.includes('فاير');
       return `${start}
         ${isDouble ? `<rect x="24" y="45" width="48" height="27" rx="7" fill="#BC7B2C" stroke="#8C5417" stroke-width="1.1"/>` : ''}
         <rect x="24" y="34" width="48" height="${isDouble ? '31' : '37'}" rx="8" fill="#E3A249" stroke="#A66920" stroke-width="1.3"/>
@@ -1484,8 +1492,8 @@
             <div class="flex-1 min-w-0 flex flex-col justify-between h-full py-0.5">
               <div>
                 <span class="inline-block text-[10px] sm:text-[11px] font-bold text-goldDark bg-gold/15 px-2.5 py-0.5 rounded-full mb-1.5 border border-gold/20 whitespace-nowrap">${item.badge || '★ مختار'}</span>
-                <h3 class="text-[15px] sm:text-lg font-extrabold text-espresso leading-snug break-words">${item.name}</h3>
-                <p class="text-[11px] sm:text-xs text-muted mt-1 leading-relaxed">${item.desc || ''}</p>
+                <h3 class="text-[15px] sm:text-lg font-extrabold text-espresso leading-snug break-words">${escapeHtml(item.name)}</h3>
+                <p class="text-[11px] sm:text-xs text-muted mt-1 leading-relaxed">${escapeHtml(item.desc || '')}</p>
               </div>
               <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-espresso/5">
                 <span class="text-base font-extrabold text-espresso whitespace-nowrap">${item.price} <span class="text-xs font-bold text-muted">ج.م</span></span>
@@ -1786,11 +1794,11 @@
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 ${item.badge ? `<span class="inline-block text-[10px] font-bold text-goldDark bg-gold/15 px-2 py-0.5 rounded-full mb-1 border border-gold/20 whitespace-nowrap">${item.badge}</span>` : ''}
-                <h3 class="text-[15px] font-extrabold text-espresso leading-snug break-words">${item.name}</h3>
+                <h3 class="text-[15px] font-extrabold text-espresso leading-snug break-words">${escapeHtml(item.name)}</h3>
               </div>
               <span class="text-xs font-extrabold text-espresso bg-studio px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 border border-espresso/5">${getBasePriceLabel(item)}</span>
             </div>
-            <p class="text-[11px] sm:text-xs text-muted mt-1.5 leading-relaxed">${item.desc || ''}</p>
+            <p class="text-[11px] sm:text-xs text-muted mt-1.5 leading-relaxed">${escapeHtml(item.desc || '')}</p>
           </div>
         </div>
       `;
